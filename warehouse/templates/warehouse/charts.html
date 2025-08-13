@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Charts </title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.0.2/dist/chartjs-plugin-annotation.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'purple': {
+                            500: '#667eea',
+                            600: '#764ba2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50">
+    <div class="max-w-7xl mx-auto p-6">
+        <!-- Header Section -->
+        <div
+            class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl p-8 mb-8 text-white relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-48 h-48 bg-white opacity-10 rounded-full transform translate-x-12 -translate-y-12">
+            </div>
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-2">
+                    <div
+                        class="w-10 h-10 bg-white bg-opacity-20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                        📊
+                    </div>
+                    <h1 class="text-3xl font-bold">Retail Analytics Charts</h1>
+                </div>
+                <p class="text-purple-100">Visualize your business performance with comprehensive charts and data
+                    insights</p>
+            </div>
+
+            <a href="/"
+                class="inline-flex items-center px-4 py-2 mt-6 bg-violet-700 hover:bg-violet-500 text-white font-medium rounded-lg transition-all duration-200 hover:scale-105">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <!-- First Row of Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Monthly Sales Chart -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                    <h2 class="text-xl font-semibold text-gray-800">Monthly Sales Trend</h2>
+                </div>
+                <div class="relative h-80">
+                    <canvas id="monthlySales"></canvas>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <a href="{% static 'data_exports/csvs/sales_by_month.csv' %}" download="monthly_sales.csv"
+                        class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sales by Category Chart -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                    <h2 class="text-xl font-semibold text-gray-800">Sales by Category</h2>
+                </div>
+                <div class="relative h-80">
+                    <canvas id="salesByCategory"></canvas>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <a href="{% static 'data_exports/csvs/sales_by_category.csv' %}" download="sales_by_category.csv"
+                        class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download CSV
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row of Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Top Customers Chart -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                    <h2 class="text-xl font-semibold text-gray-800">Top 5 Customers</h2>
+                </div>
+                <div class="relative h-80">
+                    <canvas id="topCustomers"></canvas>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <a href="{% static 'data_exports/csvs/top_5_customers.csv' %}" download="top_customers.csv"
+                        class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Low Stock Alert Chart -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                    <h2 class="text-xl font-semibold text-gray-800">Low Stock Alerts</h2>
+                </div>
+                <div class="relative h-80">
+                    <canvas id="lowStockAlerts"></canvas>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <a href="{% static 'data_exports/csvs/low_stock_reports.csv' %}" download="low_stock_alerts.csv"
+                        class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download CSV
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Third Row of Charts -->
+        <div class="grid grid-cols-1 gap-6 mb-6">
+            <!-- Individual Category Trends - Small Multiples -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                    <h2 class="text-xl font-semibold text-gray-800">Individual Category Trends</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div id="categoryTrendsContainer" class="contents"></div>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <a href="{% static 'data_exports/csvs/category_performance_over_time.csv' %}"
+                        download="category_performance.csv"
+                        class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download CSV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/chart.js' %}"></script>
+</body>
+
+</html>

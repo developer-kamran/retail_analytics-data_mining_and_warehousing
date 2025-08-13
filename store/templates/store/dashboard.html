@@ -1,0 +1,289 @@
+{% extends 'main.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                animation: {
+                    'float': 'float 6s ease-in-out infinite',
+                    'gradient': 'gradient 15s ease infinite',
+                    'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'slide-up': 'slideUp 0.5s ease-out',
+                    'fade-in': 'fadeIn 0.8s ease-out',
+                },
+                keyframes: {
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0px)' },
+                        '50%': { transform: 'translateY(-20px)' },
+                    },
+                    gradient: {
+                        '0%, 100%': {
+                            'background-size': '200% 200%',
+                            'background-position': 'left center'
+                        },
+                        '50%': {
+                            'background-size': '200% 200%',
+                            'background-position': 'right center'
+                        },
+                    },
+                    slideUp: {
+                        '0%': { transform: 'translateY(100px)', opacity: '0' },
+                        '100%': { transform: 'translateY(0)', opacity: '1' },
+                    },
+                    fadeIn: {
+                        '0%': { opacity: '0' },
+                        '100%': { opacity: '1' },
+                    }
+                }
+            }
+        }
+    }
+</script>
+
+<!-- Main Content -->
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Welcome Section -->
+    <div class="mb-8 animate-fade-in">
+        <div
+            class="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 animate-gradient rounded-2xl p-8 text-white shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Welcome to Your Dashboard</h2>
+                    <p class="text-blue-100 text-lg">Manage your inventory, track sales, and analyze your business
+                        data</p>
+                </div>
+                <div class="hidden md:block">
+                    <div
+                        class="w-24 h-24 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center animate-float">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-slide-up">
+        <div
+            class="bg-white/80 backdrop-blur-xl rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Total Products</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ total_products }}</p>
+                    <p class="text-xs {% if product_growth >= 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if product_growth >= 0 %}+{% endif %}{{ product_growth }}% from last month
+                    </p>
+                </div>
+                <div
+                    class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="bg-white/80 backdrop-blur-xl rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Total Sales</p>
+                    <p class="text-2xl font-bold text-gray-900">${{ total_sales|floatformat:2 }}</p>
+                    <p class="text-xs {% if sales_growth >= 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if sales_growth >= 0 %}+{% endif %}{{ sales_growth }}% from last month
+                    </p>
+                </div>
+                <div
+                    class="w-12 h-12 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="bg-white/80 backdrop-blur-xl rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Low Stock Items</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ low_stock_items }}</p>
+                    <p class="text-xs {% if low_stock_items > 0 %}text-red-600{% else %}text-green-600{% endif %}">
+                        {% if low_stock_items > 0 %}Needs attention{% else %}All good{% endif %}
+                    </p>
+                </div>
+                <div
+                    class="w-12 h-12 bg-gradient-to-r {% if low_stock_items > 0 %}from-red-500 to-red-600{% else %}from-green-500 to-green-600{% endif %} rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="bg-white/80 backdrop-blur-xl rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Active Suppliers</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ active_suppliers }}</p>
+                    <p class="text-xs text-blue-600">All verified</p>
+                </div>
+                <div
+                    class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mb-8 animate-slide-up" style="animation-delay: 0.2s;">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Quick Actions</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Add Inventory Card -->
+            <a href="{% url 'add_inventory' %}" class="group">
+                <div
+                    class="bg-white/80 backdrop-blur-xl rounded-2xl p-8 border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-white/90">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900">Add Inventory</h4>
+                            <p class="text-gray-600">Add new stock items</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Quickly add new products to your inventory system with
+                        supplier information and quantities.</p>
+                    <div
+                        class="flex items-center text-blue-600 group-hover:text-purple-600 transition-colors duration-300">
+                        <span class="text-sm font-medium">Get Started</span>
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Record Sale Card -->
+            <a href="{% url 'record_sale' %}" class="group">
+                <div
+                    class="bg-white/80 backdrop-blur-xl rounded-2xl p-8 border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-white/90">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900">Record Sale</h4>
+                            <p class="text-gray-600">Process transactions</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Record customer sales, update inventory levels, and track
+                        transaction history efficiently.</p>
+                    <div
+                        class="flex items-center text-emerald-600 group-hover:text-teal-600 transition-colors duration-300">
+                        <span class="text-sm font-medium">Process Sale</span>
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Analytics Card -->
+            <a href="{% url 'charts' %}" class="group">
+                <div
+                    class="bg-white/80 backdrop-blur-xl rounded-2xl p-8 border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-white/90">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900">View Analytics (Charts)</h4>
+                            <p class="text-gray-600">Data insights</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Analyze sales trends, inventory turnover, and generate
+                        comprehensive business reports.</p>
+                    <div
+                        class="flex items-center text-indigo-600 group-hover:text-cyan-600 transition-colors duration-300">
+                        <span class="text-sm font-medium">View Reports</span>
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="animate-slide-up" style="animation-delay: 0.4s;">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Recent Activity</h3>
+        <div class="bg-white/80 backdrop-blur-xl rounded-2xl border border-white/20 shadow-lg overflow-hidden">
+            <div class="p-6">
+                <div class="space-y-4">
+                    {% for activity in recent_activities %}
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50/50 rounded-xl">
+                        <div class="w-10 h-10 {{ activity.color_class }} rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ activity.icon_color }}" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="{{ activity.icon_path }}"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">{{ activity.title }}</p>
+                            <p class="text-xs text-gray-500">{{ activity.description }}</p>
+                        </div>
+                        <span class="text-xs text-gray-400">{{ activity.time_ago }}</span>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-8">
+                        <p class="text-gray-500">No recent activity</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

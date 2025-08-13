@@ -1,0 +1,267 @@
+{% extends 'main.html' %}
+
+{% block title %}Operation Successfull{% endblock %}
+
+{% block content %}
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                animation: {
+                    'bounce-slow': 'bounce 2s infinite',
+                    'pulse-slow': 'pulse 3s infinite',
+                    'float': 'float 6s ease-in-out infinite',
+                    'gradient': 'gradient 15s ease infinite',
+                    'success-pop': 'successPop 0.8s ease-out',
+                    'confetti-1': 'confetti1 3s ease-out infinite',
+                    'confetti-2': 'confetti2 3s ease-out infinite',
+                    'confetti-3': 'confetti3 3s ease-out infinite',
+                    'fade-in-up': 'fadeInUp 1s ease-out',
+                    'scale-in': 'scaleIn 0.6s ease-out',
+                },
+                keyframes: {
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0px)' },
+                        '50%': { transform: 'translateY(-15px)' },
+                    },
+                    gradient: {
+                        '0%, 100%': {
+                            'background-size': '200% 200%',
+                            'background-position': 'left center'
+                        },
+                        '50%': {
+                            'background-size': '200% 200%',
+                            'background-position': 'right center'
+                        },
+                    },
+                    successPop: {
+                        '0%': {
+                            transform: 'scale(0) rotate(-180deg)',
+                            opacity: '0'
+                        },
+                        '50%': {
+                            transform: 'scale(1.1) rotate(0deg)',
+                            opacity: '1'
+                        },
+                        '100%': {
+                            transform: 'scale(1) rotate(0deg)',
+                            opacity: '1'
+                        }
+                    },
+                    confetti1: {
+                        '0%': { transform: 'translateY(-100vh) rotateZ(0deg)' },
+                        '100%': { transform: 'translateY(100vh) rotateZ(720deg)' }
+                    },
+                    confetti2: {
+                        '0%': { transform: 'translateY(-100vh) rotateZ(0deg)' },
+                        '100%': { transform: 'translateY(100vh) rotateZ(-720deg)' }
+                    },
+                    confetti3: {
+                        '0%': { transform: 'translateY(-100vh) rotateZ(0deg)' },
+                        '100%': { transform: 'translateY(100vh) rotateZ(360deg)' }
+                    },
+                    fadeInUp: {
+                        '0%': {
+                            opacity: '0',
+                            transform: 'translateY(30px)'
+                        },
+                        '100%': {
+                            opacity: '1',
+                            transform: 'translateY(0)'
+                        }
+                    },
+                    scaleIn: {
+                        '0%': {
+                            opacity: '0',
+                            transform: 'scale(0.9)'
+                        },
+                        '100%': {
+                            opacity: '1',
+                            transform: 'scale(1)'
+                        }
+                    }
+                }
+            }
+        }
+    }
+</script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 overflow-hidden">
+    <!-- Confetti Elements -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-3 h-3 bg-yellow-400 rounded-full animate-confetti-1"
+            style="animation-delay: 0s;"></div>
+        <div class="absolute top-0 left-1/3 w-2 h-6 bg-pink-400 animate-confetti-2" style="animation-delay: 0.5s;">
+        </div>
+        <div class="absolute top-0 left-1/2 w-3 h-3 bg-blue-400 rounded-full animate-confetti-3"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-0 left-2/3 w-2 h-4 bg-green-400 animate-confetti-1" style="animation-delay: 1.5s;">
+        </div>
+        <div class="absolute top-0 left-3/4 w-3 h-3 bg-purple-400 rounded-full animate-confetti-2"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-0 left-1/5 w-2 h-5 bg-red-400 animate-confetti-3" style="animation-delay: 0.8s;"></div>
+        <div class="absolute top-0 right-1/4 w-3 h-3 bg-orange-400 rounded-full animate-confetti-1"
+            style="animation-delay: 1.2s;"></div>
+        <div class="absolute top-0 right-1/3 w-2 h-4 bg-indigo-400 animate-confetti-2" style="animation-delay: 0.3s;">
+        </div>
+    </div>
+
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div
+            class="absolute -top-4 -left-4 w-96 h-96 bg-gradient-to-r from-green-300 to-emerald-300 rounded-full mix-blend-multiply filter blur-xl opacity-40 animate-float">
+        </div>
+        <div class="absolute -bottom-8 -right-4 w-96 h-96 bg-gradient-to-r from-teal-300 to-cyan-300 rounded-full mix-blend-multiply filter blur-xl opacity-40 animate-float"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-r from-lime-300 to-green-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-float"
+            style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Main Success Content -->
+    <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-12">
+        <div class="text-center max-w-md mx-auto">
+            <!-- Success Icon -->
+            <div class="mb-8 animate-success-pop">
+                <div
+                    class="w-32 h-32 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto shadow-2xl">
+                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="animate-fade-in-up" style="animation-delay: 0.5s;">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    Success!
+                </h2>
+                <p class="text-xl text-gray-600 mb-8">
+                    Your operation was completed successfully.
+                </p>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="space-y-4 animate-scale-in" style="animation-delay: 1s;">
+                <!-- Primary Action -->
+                <a href="/"
+                    class="group block w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-center space-x-3">
+                        <svg class="w-6 h-6 group-hover:rotate-12 transition-transform duration-300" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                            </path>
+                        </svg>
+                        <span>Back to Dashboard</span>
+                    </div>
+                </a>
+
+                <!-- Secondary Actions -->
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="{% url 'record_sale' %}"
+                        class="group block bg-white/80 backdrop-blur-xl border border-white/20 text-gray-700 font-medium py-3 px-4 rounded-xl hover:bg-white/90 transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+
+                            <span class="text-sm">New Sale</span>
+                        </div>
+                    </a>
+                    <a href="{% url 'add_inventory' %}"
+                        class="group block bg-white/80 backdrop-blur-xl border border-white/20 text-gray-700 font-medium py-3 px-4 rounded-xl hover:bg-white/90 transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            <span class="text-sm">Add Inventory</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Success Details -->
+            <div class="mt-8 animate-fade-in-up" style="animation-delay: 1.5s;">
+                <div class="bg-white/60 backdrop-blur-xl rounded-2xl p-6 border border-white/20 shadow-lg">
+                    <div class="flex items-center justify-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Operation Details</h3>
+                    </div>
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <div class="flex justify-between items-center">
+                            <span>Status:</span>
+                            <span class="font-medium text-green-600">Completed</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Time:</span>
+                            <span class="font-medium text-gray-900" id="current-time"></span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Reference:</span>
+                            <span class="font-medium text-gray-900 font-mono text-xs">#INV-<span
+                                    id="random-ref"></span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-redirect notice -->
+    <div class="fixed bottom-6 right-6 z-20 animate-fade-in-up" style="animation-delay: 2s;">
+        <div class="bg-white/90 backdrop-blur-xl rounded-xl p-4 border border-white/20 shadow-lg max-w-sm">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-blue-600 animate-spin" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-900">Auto-redirect</p>
+                    <p class="text-xs text-gray-600">Redirecting in <span id="countdown">10</span>s</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current time
+        document.getElementById('current-time').textContent = new Date().toLocaleTimeString();
+
+        // Generate random reference number
+        document.getElementById('random-ref').textContent = Math.random().toString(36).substr(2, 9).toUpperCase();
+
+        // Countdown timer
+        let countdown = 10;
+        const countdownElement = document.getElementById('countdown');
+        const timer = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            if (countdown <= 0) {
+                clearInterval(timer);
+                // Uncomment the next line to enable auto-redirect
+                // window.location.href = '/';
+            }
+        }, 1000);
+
+        // Add click event to stop auto-redirect if user interacts
+        document.addEventListener('click', () => {
+            clearInterval(timer);
+            document.querySelector('.fixed.bottom-6').style.display = 'none';
+        });
+    </script>
+
+    {% endblock content %}
